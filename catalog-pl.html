@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қазақ классикасы — SHANYRAQ</title>
+<meta name="description" content="Абай, Әуезов, Есенберлин — ұлттық әдебиеттің алтын қоры.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="translations.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Мазмұнға өту</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">SHANYRAQ</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <nav class="main-nav" aria-label="Негізгі навигация">
+      <a href="index.html#about">Кітапхана туралы</a>
+      <a href="index.html#catalog">Каталог</a>
+      <a href="index.html#books">Кітаптар</a>
+      <a href="marketplace.php">Базар</a>
+      <a href="my-books.php">Менің кітаптарым</a>
+      <a href="index.html#services">Қызметтер</a>
+      <a href="index.html#hours">Уақыт</a>
+      <a href="index.html#contact">Байланыс</a>
+    </nav>
+    <a href="index.html#join" class="btn btn-brass btn-small">Оқырман болу</a>
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Мәзірді ашу">
+      <span></span><span></span><span></span>
+    </label>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="section-inner">
+      <p class="breadcrumb"><a href="index.html">Басты бет</a> / <a href="index.html#catalog">Каталог</a> / Қазақ классикасы</p>
+      <span class="drawer-code">PL</span>
+      <h1>Қазақ классикасы</h1>
+      <p>Абай, Әуезов, Есенберлин — ұлттық әдебиеттің алтын қоры.</p>
+    </div>
+  </section>
+
+  <section class="book-list">
+    <div class="section-inner">
+      <div class="book-table-wrap">
+        <table class="book-table">
+          <thead>
+            <tr>
+              <th>Кітап аты</th>
+              <th>Автор</th>
+              <th>Бағасы</th>
+              <th>Кілттік сөз</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="b-title">Абай жолы</td>
+              <td class="b-author">Мұхтар Әуезов</td>
+              <td class="b-price">4 500 ₸</td>
+              <td class="b-keyword"><span>эпопея</span></td>
+            </tr>
+            <tr>
+              <td class="b-title">Қан мен тер</td>
+              <td class="b-author">Әбдіжәміл Нұрпейісов</td>
+              <td class="b-price">3 800 ₸</td>
+              <td class="b-keyword"><span>роман</span></td>
+            </tr>
+            <tr>
+              <td class="b-title">Ұлпан</td>
+              <td class="b-author">Ілияс Есенберлин</td>
+              <td class="b-price">3 200 ₸</td>
+              <td class="b-keyword"><span>тарихи роман</span></td>
+            </tr>
+            <tr>
+              <td class="b-title">Өлеңдер жинағы</td>
+              <td class="b-author">Абай Құнанбаев</td>
+              <td class="b-price">2 500 ₸</td>
+              <td class="b-keyword"><span>поэзия</span></td>
+            </tr>
+            <tr>
+                <td class="b-title">Ақбілек</td>
+                <td class="b-author">Жүсіпбек Аймауытов</td>
+                <td class="b-price">3 500 ₸</td>
+                <td class="b-keyword"><span>роман</span></td>
+            </tr>
+            <tr>
+                <td class="b-title">Көшпенділер</td>
+                <td class="b-author">Ілияс Есенберлин</td>
+                <td class="b-price">6 000 ₸</td>
+                <td class="b-keyword"><span>тарихи трилогия</span></td>
+            </tr>
+            <tr>
+                <td class="b-title">Махаббат, қызық мол жылдар</td>
+                <td class="b-author">Әзілхан Нұршайықов</td>
+                <td class="b-price">4 200 ₸</td>
+                <td class="b-keyword"><span>роман</span></td>
+            </tr>
+            <tr>
+                <td class="b-title">Ұшқан ұя</td>
+                <td class="b-author">Бауыржан Момышұлы</td>
+                <td class="b-price">3 000 ₸</td>
+                <td class="b-keyword"><span>мемуар</span></td>
+            </tr>
+            <tr>
+                <td class="b-title">Шұғаның белгісі</td>
+                <td class="b-author">Бейімбет Майлин</td>
+                <td class="b-price">2 800 ₸</td>
+                <td class="b-keyword"><span>повесть</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <a href="index.html#catalog" class="btn btn-outline-dark back-to-catalog">← Каталогқа оралу</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner footer-grid">
+    <div>
+      <p class="footer-logo">Кітап Шаңырағы</p>
+      <p>Әр кітаптың өз оқырманын табатын орны.</p>
+    </div>
+    <nav aria-label="Төменгі навигация">
+      <h3>Бөлімдер</h3>
+      <a href="index.html#about">Кітапхана туралы</a>
+      <a href="index.html#catalog">Каталог</a>
+      <a href="index.html#services">Қызметтер</a>
+      <a href="index.html#hours">Жұмыс уақыты</a>
+    </nav>
+    <div>
+      <h3>Байланыс</h3>
+      <p>Абай даңғылы, 45, Алматы</p>
+      <p>+7 727 000 00 00</p>
+      <p>info@kitapshanyragy.kz</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Кітап Шаңырағы. Барлық құқықтар қорғалған.</p>
+  </div>
+</footer>
+
+</body>
+</html>

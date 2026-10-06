@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHANYRAQ — қалалық кітапхана</title>
+<meta name="description" content="Кітап Шаңырағы — тегін мүшелік, ашық қор және апта сайынғы іс-шаралар ұсынатын қалалық кітапхана.">
+<script>
+  if (window.location.protocol === 'file:') {
+    window.location.replace('http://localhost/kitaphana/');
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+   <script src="translations.js?v=2" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Мазмұнға өту</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo">SHANYRAQ</a>  
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <nav class="main-nav" aria-label="Негізгі навигация">
+      <a href="#about">Кітапхана туралы</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#books">Кітаптар</a>
+      <a href="marketplace.php">Кітап базары</a>
+      <a href="#services">Қызметтер</a>
+      <a href="#hours">Жұмыс уақыты</a>
+      <a href="#contact">Байланыс</a>
+    </nav>
+    <a href="#join" class="btn btn-brass btn-small">Оқырман болу</a>
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Мәзірді ашу">
+      <span></span><span></span><span></span>
+    </label>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Мыңдаған кітап.<br>Бір ашық есік.</h1>
+        <p class="hero-lead">SHANYRAQ — қала тұрғындарына тегін қолжетімді кітап қоры, жайлы оқу залдары және апта сайынғы кездесулер ұсынатын ортақ оқу орны.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-brass">Каталогты ашу</a>
+          <a href="#hours" class="btn btn-outline">Жұмыс уақыты</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-index">
+          <div class="card-index-top">
+            <span class="card-code">PL65 .Q2</span>
+            <span class="card-stamp">ОҚЫЛУДА</span>
+          </div>
+          <p class="card-title">Абай жолы</p>
+          <p class="card-author">Мұхтар Әуезов</p>
+          <div class="card-rule"></div>
+          <div class="card-row"><span>Шыққан жылы</span><span>1942</span></div>
+          <div class="card-row"><span>Қор нөмірі</span><span>№ 04831</span></div>
+          <div class="card-row"><span>Тілі</span><span>қазақша</span></div>
+          <div class="card-dates">
+            <span>қыр 02</span><span>қыр 16</span><span>қаз 03</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat"><span class="stat-num">42 000+</span><span class="stat-label">кітап пен басылым</span></div>
+      <div class="stat"><span class="stat-num">11 400</span><span class="stat-label">тіркелген оқырман</span></div>
+      <div class="stat"><span class="stat-num">18</span><span class="stat-label">клуб пен үйірме</span></div>
+      <div class="stat"><span class="stat-num">2026</span><span class="stat-label">ашылған жылы</span></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="section-inner about-grid">
+      <div class="about-text">
+        <h2>Кітапхана туралы</h2>
+        <p>SHANYRAQ жаңадан құрылған кітап шаңырағы. Мұнда классикалық әдебиеттен ғылыми-көпшілік басылымдарға дейін, балаларға арналған суретті кітаптардан заманауи романдарға дейін — әр оқырманға орын табылады.</p>
+        <p>SHANYRAQ — тек кітап сақтайтын орын емес, сонымен қатар дәрістер, кездесулер және шығармашылық үйірмелер өтетін ортақ кеңістік. Оның үстіне өзіңіздің оқып болған кітаптарыңызды сатуға және де жаңадан кітап сатып алуға болатын орын.</p>
+      </div>
+      <ul class="about-cards">
+        <li class="index-tab">
+          <span class="tab-code">A</span>
+          <h3>Ашық қор</h3>
+          <p>Барлық сөреге еркін қол жеткізуге болады — кітапты өзіңіз таңдап аласыз.</p>
+        </li>
+        <li class="index-tab">
+          <span class="tab-code">B</span>
+          <h3>Тегін оқырман болу</h3>
+          <p>Қала тұрғындарына арналған кітапхана картасы толықтай тегін беріледі.</p>
+        </li>
+        <li class="index-tab">
+          <span class="tab-code">C</span>
+          <h3>Барлық жасқа</h3>
+          <p>Балалар бұрышынан үлкендерге арналған тыныш оқу залына дейін.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="section-inner">
+      <h2>Қорымыздан</h2>
+      <p class="section-lead">Әр сөре — өз әлемі. Бөлімге кіріп, кітаптар тізімін қараңыз.</p>
+      <div class="catalog-grid">
+        <a class="drawer-card" href="catalog-pl.html">
+          <span class="drawer-code">PL</span>
+          <h3>Қазақ классикасы</h3>
+          <p>Абай, Әуезов, Есенберлин — ұлттық әдебиеттің алтын қоры.</p>
+          <span class="drawer-count">3 200 басылым</span>
+        </a>
+        <a class="drawer-card" href="catalog-pz.html">
+          <span class="drawer-code">PZ</span>
+          <h3>Әлем әдебиеті</h3>
+          <p>Аударма романдар мен қазіргі заман прозасы.</p>
+          <span class="drawer-count">6 800 басылым</span>
+        </a>
+        <a class="drawer-card" href="catalog-d.html">
+          <span class="drawer-code">D</span>
+          <h3>Тарих және мәдениет</h3>
+          <p>Дала тарихынан әлемдік өркениеттерге дейін.</p>
+          <span class="drawer-count">2 100 басылым</span>
+        </a>
+        <a class="drawer-card" href="catalog-q.html">
+          <span class="drawer-code">Q</span>
+          <h3>Ғылым және техника</h3>
+          <p>Жаратылыстану, математика, IT бойынша басылымдар.</p>
+          <span class="drawer-count">1 950 басылым</span>
+        </a>
+        <a class="drawer-card" href="catalog-j.html">
+          <span class="drawer-code">J</span>
+          <h3>Балалар әлемі</h3>
+          <p>Ертегілер, суретті кітаптар, оқуды үйрететін басылымдар.</p>
+          <span class="drawer-count">4 400 басылым</span>
+        </a>
+        <a class="drawer-card" href="catalog-n.html">
+          <span class="drawer-code">N</span>
+          <h3>Өнер және музыка</h3>
+          <p>Кескіндеме, сәулет, музыка тарихы туралы альбомдар.</p>
+          <span class="drawer-count">980 басылым</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="books" id="books">
+    <div class="section-inner">
+      <h2>Кітаптар</h2>
+      <p class="section-lead">Соңғы қосылған және сұранысқа ие басылымдар. Қолжетімділігін тексеріп, қорға сұраныс беріңіз.</p>
+      <div class="book-toolbar" role="search" aria-label="Кітаптардан іздеу">
+        <label class="book-search" for="book-search">
+          <span class="sr-only">Кітап атауы, авторы немесе бөлімі бойынша іздеу</span>
+          <input id="book-search" type="search" placeholder="Кітап немесе авторды іздеу" autocomplete="off">
+        </label>
+        <div class="book-filters" aria-label="Қолжетімділік сүзгісі">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Барлығы</button>
+          <button class="filter-btn" type="button" data-filter="available" aria-pressed="false">Қолжетімді</button>
+          <button class="filter-btn" type="button" data-filter="borrowed" aria-pressed="false">Қарызда</button>
+        </div>
+      </div>
+      <p id="book-results" class="book-results" aria-live="polite">8 кітап көрсетілді</p>
+      <div class="book-grid" id="book-grid">
+        <article class="book-card" data-status="available">
+          <div class="book-top">
+            <span class="book-code">PL65 .A2</span>
+            <span class="book-status status-available">Қолжетімді</span>
+          </div>
+          <h3 class="book-title">Абай жолы</h3>
+          <p class="book-author">Мұхтар Әуезов</p>
+          <p class="book-tag">Қазақ классикасы</p>
+        </article>
+        <article class="book-card" data-status="borrowed">
+          <div class="book-top">
+            <span class="book-code">D63 .Y4</span>
+            <span class="book-status status-borrowed">Қарызда</span>
+          </div>
+          <h3 class="book-title">Көшпенділер</h3>
+          <p class="book-author">Ілияс Есенберлин</p>
+          <p class="book-tag">Тарих және мәдениет</p>
+        </article>
+        <article class="book-card" data-status="available">
+          <div class="book-top">
+            <span class="book-code">PZ3 .T6</span>
+            <span class="book-status status-available">Қолжетімді</span>
+          </div>
+          <h3 class="book-title">Соғыс және бейбітшілік</h3>
+          <p class="book-author">Лев Толстой</p>
+          <p class="book-tag">Әлем әдебиеті</p>
+        </article>
+        <article class="book-card" data-status="borrowed">
+          <div class="book-top">
+            <span class="book-code">PZ3 .D6</span>
+            <span class="book-status status-borrowed">Қарызда</span>
+          </div>
+          <h3 class="book-title">Қылмыс пен жаза</h3>
+          <p class="book-author">Федор Достоевский</p>
+          <p class="book-tag">Әлем әдебиеті</p>
+        </article>
+        <article class="book-card" data-status="available">
+          <div class="book-top">
+            <span class="book-code">J77 .S2</span>
+            <span class="book-status status-available">Қолжетімді</span>
+          </div>
+          <h3 class="book-title">Кішкентай ханзада</h3>
+          <p class="book-author">Антуан де Сент-Экзюпери</p>
+          <p class="book-tag">Балалар әлемі</p>
+        </article>
+        <article class="book-card" data-status="available">
+          <div class="book-top">
+            <span class="book-code">J45 .T6</span>
+            <span class="book-status status-available">Қолжетімді</span>
+          </div>
+          <h3 class="book-title">Алтын кілт</h3>
+          <p class="book-author">Алексей Толстой</p>
+          <p class="book-tag">Балалар әлемі</p>
+        </article>
+        <article class="book-card" data-status="available">
+          <div class="book-top">
+            <span class="book-code">Q175 .H3</span>
+            <span class="book-status status-available">Қолжетімді</span>
+          </div>
+          <h3 class="book-title">Уақыттың қысқаша тарихы</h3>
+          <p class="book-author">Стивен Хокинг</p>
+          <p class="book-tag">Ғылым және техника</p>
+        </article>
+        <article class="book-card" data-status="borrowed">
+          <div class="book-top">
+            <span class="book-code">PZ3 .O7</span>
+            <span class="book-status status-borrowed">Қарызда</span>
+          </div>
+          <h3 class="book-title">1984</h3>
+          <p class="book-author">Джордж Оруэлл</p>
+          <p class="book-tag">Әлем әдебиеті</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-inner">
+      <h2>Қызметтер мен іс-шаралар</h2>
+      <ul class="service-list">
+        <li>
+          <span class="service-stamp">Сәрс<br>11:00</span>
+          <div>
+            <h3>Балалар сағаты</h3>
+            <p>Ертегі оқу, сурет салу және қолөнер сабақтары 5–10 жас аралығындағы балаларға арналған.</p>
+            <a class="service-action" href="event-signup.php?event=children_hour">Қатысуға жазылу <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li>
+          <span class="service-stamp">Жұма<br>18:00</span>
+          <div>
+            <h3>Ересектерге арналған оқу клубы</h3>
+            <p>Ай сайын бір кітапты бірге талқылаймыз, кофе мен әңгіме үстінде.</p>
+            <a class="service-action" href="event-signup.php?event=reading_club">Қатысуға жазылу <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li>
+          <span class="service-stamp">Күнде<br>09–20</span>
+          <div>
+            <h3>Тыныш оқу залы</h3>
+            <p>Жеке және топтық жұмысқа арналған үстелдер, тегін Wi-Fi.</p>
+          </div>
+        </li>
+        <li>
+          <span class="service-stamp">Алдын<br>ала</span>
+          <div>
+            <h3>Үйге кітап жеткізу</h3>
+            <p>Қозғалысы шектеулі оқырмандарға кітапты үйіне дейін жеткіземіз.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hours" id="hours">
+    <div class="section-inner hours-grid">
+      <div class="hours-card">
+        <h2>Жұмыс уақыты</h2>
+        <dl>
+          <div><dt>Дүйсенбі — Жұма</dt><dd>09:00 — 20:00</dd></div>
+          <div><dt>Сенбі</dt><dd>10:00 — 18:00</dd></div>
+          <div><dt>Жексенбі</dt><dd>демалыс</dd></div>
+        </dl>
+      </div>
+      <div class="contact-card" id="contact">
+        <h2>Байланыс</h2>
+        <address>
+          <p>Абай даңғылы, 45<br>Алматы қаласы</p>
+          <p><a href="tel:+77270000000">+7 727 000 00 00</a></p>
+          <p><a href="mailto:info@kitapshanyragy.kz">info@kitapshanyragy.kz</a></p>
+        </address>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="section-inner join-grid">
+      <div class="join-info">
+        <h2>Оқырман болу — үш қадам</h2>
+        <ol class="steps">
+          <li><span class="step-num">1</span><div><h3>Форманы толтырыңыз</h3><p>Оң жақтағы тіркеу картасын толтырып жіберіңіз.</p></div></li>
+          <li><span class="step-num">2</span><div><h3>Құжатыңызбен келіңіз</h3><p>Жеке куәлігіңізді көрсетіп, картаны сол жерде рәсімдейсіз.</p></div></li>
+          <li><span class="step-num">3</span><div><h3>Кітап аласыз</h3><p>Картаңызбен бірден 5 кітапқа дейін үйге апара аласыз.</p></div></li>
+        </ol>
+      </div>
+      <form class="register-card" action="register.php" method="POST">
+          <div class="register-top">
+            <span class="card-code">REG · 2026</span>
+            <span class="card-stamp">ТІРКЕУ</span>
+          </div>
+          <h3>Тіркелу картасы</h3>
+          <label class="field">
+            <span>Аты-жөні</span>
+            <input type="text" name="full_name" required autocomplete="name" placeholder="Аты-жөніңіз">
+          </label>
+          <label class="field">
+            <span>Телефон нөмірі</span>
+            <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" pattern="[0-9+() -]{7,20}" title="Телефон нөмірін дұрыс пішімде енгізіңіз" placeholder="+7 7__ ___ __ __">
+          </label>
+          <label class="field">
+            <span>Email (қалауы бойынша)</span>
+            <input type="email" name="email" autocomplete="email" placeholder="email@mail.kz">
+          </label>
+          <!-- Добавленное поле для пароля -->
+          <label class="field">
+            <span>Құпия сөз</span>
+            <input type="password" name="password" required minlength="6" placeholder="Кемінде 6 таңба">
+          </label>
+          <button type="submit" class="btn btn-brass">Тіркелу</button>
+        </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner footer-grid">
+    <div>
+      <p class="footer-logo">Кітап Шаңырағы</p>
+      <p>Әр кітаптың өз оқырманын табатын орны.</p>
+    </div>
+    <nav aria-label="Төменгі навигация">
+      <h3>Бөлімдер</h3>
+      <a href="#about">Кітапхана туралы</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#books">Кітаптар</a>
+      <a href="marketplace.php">Кітап базары</a>
+      <a href="#services">Қызметтер</a>
+      <a href="#hours">Жұмыс уақыты</a>
+    </nav>
+    <div>
+      <h3>Байланыс</h3>
+      <p>Абай даңғылы, 45, Алматы</p>
+      <p>+7 727 000 00 00</p>
+      <p>info@kitapshanyragy.kz</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Кітап Шаңырағы. Барлық құқықтар қорғалған.</p>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const search = document.querySelector('#book-search');
+    const cards = [...document.querySelectorAll('.book-card')];
+    const filters = [...document.querySelectorAll('.filter-btn')];
+    const results = document.querySelector('#book-results');
+    let filter = 'all';
+
+    const updateBooks = () => {
+      const query = search.value.trim().toLocaleLowerCase('kk-KZ');
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const matchesText = card.textContent.toLocaleLowerCase('kk-KZ').includes(query);
+        const matchesStatus = filter === 'all' || card.dataset.status === filter;
+        const visible = matchesText && matchesStatus;
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      });
+
+      results.textContent = shown
+        ? `${shown} кітап көрсетілді`
+        : 'Сұранысыңызға сай кітап табылмады';
+    };
+
+    search.addEventListener('input', updateBooks);
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        filter = button.dataset.filter;
+        filters.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        updateBooks();
+      });
+    });
+  })();
+</script>
+</body>
+</html>
