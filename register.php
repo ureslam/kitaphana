@@ -66,7 +66,7 @@ if (!$errors) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= $success ? 'Тіркелу сәтті аяқталды' : 'Тіркеу аяқталмады' ?> — Кітап Шаңырағы</title>
-<link rel="icon" type="image/svg+xml" href="logo-mark.svg">
+<link rel="icon" type="image/png" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="translations.js" defer></script>

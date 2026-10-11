@@ -41,10 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="kk">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Кітапты сатуға шығару — Кітап Шаңырағы</title>
-<link rel="icon" type="image/svg+xml" href="logo-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <script src="translations.js" defer></script>
 <body>
-<header class="site-header"><div class="header-inner"><a href="index.html" class="logo"><img src="logo-mark.svg" alt="" width="34" height="34" class="logo-mark">Кітап Шаңырағы</a></div></header>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo"><img src="logo-header.png" alt="SHANYRAQ" class="logo-img"></a></div></header>
 <main class="form-page"><div class="section-inner form-page-grid"><div class="form-intro"><p class="breadcrumb"><a href="index.html">Басты бет</a> / <a href="marketplace.php">Кітап базары</a> / Кітап сату</p><h1>Кітапты сатуға шығарыңыз</h1><p>Кітап туралы ақпаратты толтырыңыз. Хабарландыру базар бетінде жарияланады, ал сатып алушылар сізбен телефон арқылы байланыса алады.</p></div><div class="form-card">
 <?php if ($success): ?>
   <span class="card-stamp" style="width:fit-content;">ЖАРИЯЛАНДЫ</span><h2>Хабарландыру қосылды</h2><p>Кітабыңыз «Кітап базары» бөліміне орналастырылды.</p><a class="btn btn-brass" href="marketplace.php">Хабарландыруларды көру</a>
