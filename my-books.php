@@ -68,6 +68,7 @@ foreach ($books as $b) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Менің кітаптарым — Кітап Шаңырағы</title>
+<link rel="icon" type="image/svg+xml" href="logo-mark.svg">
 <meta name="description" content="Қай кітапты оқып жатырсыз, қайсысын оқыған жоқсыз — өзіңіз белгілеңіз.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +81,7 @@ foreach ($books as $b) {
 
 <header class="site-header">
   <div class="header-inner">
-    <a href="index.html" class="logo">SHANYRAQ</a>
+    <a href="index.html" class="logo"><img src="logo-mark.svg" alt="" width="34" height="34" class="logo-mark">SHANYRAQ</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
     <nav class="main-nav" aria-label="Негізгі навигация">
       <a href="index.html#catalog">Каталог</a>

@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Кіру — Кітап Шаңырағы</title>
+<link rel="icon" type="image/svg+xml" href="logo-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <script src="translations.js" defer></script>
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">SHANYRAQ</a></div></header>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo"><img src="logo-mark.svg" alt="" width="34" height="34" class="logo-mark">SHANYRAQ</a></div></header>
 <main class="form-page">
   <div class="section-inner" style="max-width:440px;">
     <p class="breadcrumb"><a href="index.html">Басты бет</a> / Кіру</p>

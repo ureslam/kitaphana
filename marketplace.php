@@ -14,6 +14,7 @@ $listings = $stmt->fetchAll();
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Кітап базары — SHANYRAQ</title>
+<link rel="icon" type="image/svg+xml" href="logo-mark.svg">
 <meta name="description" content="Оқырмандардың қолданылған кітаптарын сату және сатып алу алаңы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,7 @@ $listings = $stmt->fetchAll();
 </head>
 <body>
 <a href="#main" class="skip-link">Мазмұнға өту</a>
-<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">SHANYRAQ</a><nav class="main-nav" aria-label="Негізгі навигация"><a href="index.html#catalog">Каталог</a><a href="index.html#books">Кітаптар</a><a href="my-books.php">Менің кітаптарым</a><a href="index.html#services">Қызметтер</a><a href="index.html#contact">Байланыс</a></nav><a href="sell-book.php" class="btn btn-brass btn-small">Кітап сату</a></div></header>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo"><img src="logo-mark.svg" alt="" width="34" height="34" class="logo-mark">SHANYRAQ</a><nav class="main-nav" aria-label="Негізгі навигация"><a href="index.html#catalog">Каталог</a><a href="index.html#books">Кітаптар</a><a href="my-books.php">Менің кітаптарым</a><a href="index.html#services">Қызметтер</a><a href="index.html#contact">Байланыс</a></nav><a href="sell-book.php" class="btn btn-brass btn-small">Кітап сату</a></div></header>
 <main id="main">
   <section class="market-hero"><div class="section-inner"><p class="breadcrumb"><a href="index.html">Басты бет</a> / Кітап базары</p><h1>Кітап базары</h1><p>Оқырмандар өз кітаптарын осы жерде сата алады. Хабарландыру иесімен тікелей хабарласып, кітапты келісіп алыңыз.</p></div></section>
   <section class="book-list"><div class="section-inner">
