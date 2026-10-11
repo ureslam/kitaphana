@@ -8,7 +8,20 @@ if (!preg_match('/^[a-zA-Z0-9\-_]+\.php$/', $redirect)) {
     $redirect = 'my-books.php';
 }
 
+$isAjax = (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'fetch');
+
+function json_reply(array $data, int $status = 200): void {
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 if (!empty($_SESSION['member_id'])) {
+    if ($isAjax) {
+        json_reply(['ok' => true, 'redirect' => $redirect]);
+    }
     header('Location: ' . $redirect);
     exit;
 }
@@ -31,19 +44,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
         $member = $stmt->fetch();
 
-        if (!$member) {
-            $errors[] = 'Бұл телефон нөмірімен тіркелген оқырман табылмады.';
-        } elseif (empty($member['password_hash'])) {
-            $errors[] = 'Бұл аккаунтта құпия сөз сақталмаған. Қайта тіркелуіңізді сұраймыз.';
-        } elseif (!password_verify($password, $member['password_hash'])) {
-            $errors[] = 'Енгізілген құпия сөз қате.';
+        if (!$member || empty($member['password_hash']) || !password_verify($password, $member['password_hash'])) {
+            $errors[] = 'Телефон нөмірі немесе құпия сөз қате.';
         } else {
+            session_regenerate_id(true);
             $_SESSION['member_id']   = (int)$member['id'];
             $_SESSION['member_name'] = $member['full_name'];
+            if ($isAjax) {
+                json_reply(['ok' => true, 'redirect' => $redirect]);
+            }
             header('Location: ' . $redirect);
             exit;
         }
     }
+}
+
+if ($isAjax && $errors) {
+    json_reply(['ok' => false, 'errors' => $errors], 422);
 }
 ?>
 <!DOCTYPE html>

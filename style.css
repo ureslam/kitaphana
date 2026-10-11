@@ -1222,3 +1222,80 @@
       padding:64px 0;
   }
 }
+  /* MY SHANYRAQ — кіру батырмасы мен терезесі */
+  .my-shanyraq-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    flex:none;
+    background:transparent;
+    cursor:pointer;
+    font-family:var(--font-mono);
+    font-weight:500;
+    letter-spacing:0.06em;
+    white-space:nowrap;
+}
+  .account-dialog {
+    border:1px solid var(--brass);
+    background:var(--paper-card);
+    color:var(--ink);
+    box-shadow:var(--shadow);
+    padding:0;
+    width:min(420px, calc(100vw - 32px));
+    margin:auto;
+}
+  .account-dialog::backdrop {
+    background:rgba(20,38,25,0.65);
+}
+  .account-form {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    padding:32px 30px 26px;
+}
+  .account-form h2 {
+    font-family:var(--font-display);
+    font-size:1.5rem;
+    margin:0;
+}
+  .account-brand {
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    color:var(--brass-dark);
+    margin:0 0 -8px;
+}
+  .account-close {
+    position:absolute;
+    top:10px;
+    right:12px;
+    background:none;
+    border:none;
+    font-size:1.8rem;
+    line-height:1;
+    color:var(--ink-soft);
+    cursor:pointer;
+}
+  .account-close:hover { color:var(--ink); }
+  .account-form .btn { align-self:flex-start; cursor:pointer; }
+  .account-form .form-note a { color:var(--brass-dark); }
+  .account-errors[hidden] { display:none; }
+  @media (max-width:700px) {
+    .my-shanyraq-text { display:none; }
+    .my-shanyraq-btn { padding:8px 10px; }
+}
+
+  /* Шапка: MY SHANYRAQ батырмасына орын жасау */
+  @media (min-width:1161px) {
+    .header-inner { padding-left:24px; padding-right:24px; gap:12px; }
+    .main-nav { gap:10px; margin-left:4px; }
+    .main-nav a { font-size:0.82rem; }
+    .my-shanyraq-btn { padding:7px 12px; font-size:0.74rem; }
+}
+  @media (max-width:700px) {
+    .header-inner { padding:14px 12px; gap:6px; }
+    .logo { font-size:1rem; gap:8px; letter-spacing:0.03em; }
+    .logo-mark { width:28px; height:28px; }
+    .header-inner .btn-brass.btn-small { padding:7px 10px; font-size:0.78rem; }
+}
