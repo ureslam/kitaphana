@@ -61,6 +61,27 @@ foreach ($books as $b) {
         $readingCount++;
     }
 }
+
+// Қазір оқып жатқан кітап (оқырман соңғы белгілегені)
+$stmt = $pdo->prepare(
+    'SELECT b.id, b.title, b.author, b.category_code
+     FROM reading_status rs
+     JOIN books b ON b.id = rs.book_id
+     WHERE rs.member_id = :member_id AND rs.status = "оқып жатыр"
+     ORDER BY rs.updated_at DESC, rs.id DESC
+     LIMIT 1'
+);
+$stmt->execute([':member_id' => $member['id']]);
+$current = $stmt->fetch() ?: null;
+
+// Ештеңе таңдалмаса — «Абай жолы» кітабын ұсынамыз
+$suggested = null;
+if (!$current) {
+    $stmt = $pdo->prepare('SELECT id, title, author, category_code FROM books WHERE title = :title LIMIT 1');
+    $stmt->execute([':title' => 'Абай жолы']);
+    $suggested = $stmt->fetch() ?: null;
+}
+$card = $current ?? $suggested;
 ?>
 <!DOCTYPE html>
 <html lang="kk">
@@ -101,11 +122,38 @@ foreach ($books as $b) {
 
 <main id="main">
 
-  <section class="market-hero">
-    <div class="section-inner">
-      <p class="breadcrumb"><a href="index.html">Басты бет</a> / Менің кітаптарым</p>
-      <h1>Менің кітаптарым</h1>
-      <p>Қазір оқып жатырсыз: <strong><?= (int)$readingCount ?></strong> кітап. Әр кітаптың астындағы түймені басып, мәртебесін өзгертіңіз.</p>
+  <section class="hero profile-hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="breadcrumb"><a href="index.html">Басты бет</a> / Менің кітаптарым</p>
+        <h1>Менің кітаптарым</h1>
+        <p class="hero-lead"><span>Сәлем,</span> <strong><?= htmlspecialchars($member['full_name'], ENT_QUOTES, 'UTF-8') ?></strong>!</p>
+        <p class="hero-lead">Қазір оқып жатырсыз: <strong><?= (int)$readingCount ?></strong> кітап. Әр кітаптың астындағы түймені басып, мәртебесін өзгертіңіз.</p>
+      </div>
+      <div class="hero-card">
+        <p class="card-label"><?= $current ? 'Қазір оқып жатқан кітап' : 'Оқуды бастаңыз' ?></p>
+        <div class="card-index">
+          <?php if ($card): ?>
+            <div class="card-index-top">
+              <span class="card-code"><?= htmlspecialchars($card['category_code'], ENT_QUOTES, 'UTF-8') ?> №<?= (int)$card['id'] ?></span>
+              <span class="card-stamp"><?= $current ? 'ОҚЫЛУДА' : 'ҰСЫНЫС' ?></span>
+            </div>
+            <p class="card-title"><?= htmlspecialchars($card['title'], ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="card-author"><?= htmlspecialchars($card['author'], ENT_QUOTES, 'UTF-8') ?></p>
+            <div class="card-rule"></div>
+            <div class="card-row"><span>Бөлім</span><span><?= htmlspecialchars($categoryNames[$card['category_code']] ?? $card['category_code'], ENT_QUOTES, 'UTF-8') ?></span></div>
+            <div class="card-row"><span>Қор нөмірі</span><span>№ <?= str_pad((string)(int)$card['id'], 5, '0', STR_PAD_LEFT) ?></span></div>
+            <form method="post" class="card-action">
+              <input type="hidden" name="book_id" value="<?= (int)$card['id'] ?>">
+              <input type="hidden" name="status" value="<?= $current ? 'оқыған жоқ' : 'оқып жатыр' ?>">
+              <button type="submit" class="btn btn-brass btn-small"><?= $current ? 'Тізімнен алып тастау' : 'Оқып бастау' ?></button>
+            </form>
+          <?php else: ?>
+            <p class="card-title">Әзірге кітап таңдалмаған</p>
+            <p class="card-author">Төмендегі тізімнен «Оқып жатырмын» түймесін басыңыз.</p>
+          <?php endif; ?>
+        </div>
+      </div>
     </div>
   </section>
 

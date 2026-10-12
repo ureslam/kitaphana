@@ -1283,13 +1283,35 @@
 
   /* Шапка: MY SHANYRAQ батырмасына орын жасау */
   @media (min-width:1161px) {
-    .header-inner { padding-left:24px; padding-right:24px; gap:12px; }
-    .main-nav { gap:10px; margin-left:4px; }
-    .main-nav a { font-size:0.82rem; }
-    .my-shanyraq-btn { padding:7px 12px; font-size:0.74rem; }
+    .main-nav { gap:clamp(14px,1.8vw,26px); margin-left:0; }
+    .main-nav a { font-size:clamp(0.92rem,0.5vw + 0.7rem,1rem); }
+}
+  @media (max-width:1160px) {
+    .main-nav a { font-size:1rem; padding:12px 0; }
 }
   @media (max-width:700px) {
     .header-inner { padding:10px 12px 12px; gap:8px; }
     .logo-img { height:38px; }
     .header-inner .btn-brass.btn-small { padding:7px 10px; font-size:0.78rem; }
+}
+
+  /* Кабинет: қазір оқып жатқан кітап картасы */
+  .profile-hero .hero-inner { padding-top:56px; padding-bottom:56px; }
+  .profile-hero .hero-card { flex-direction:column; align-items:center; gap:22px; }
+  .card-label {
+    font-family:var(--font-mono);
+    font-size:0.74rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:rgba(237,230,214,0.85);
+    margin:0;
+}
+  .card-action { margin-top:16px; }
+  .card-action .btn { cursor:pointer; }
+  .card-link {
+    display:inline-block;
+    margin-top:14px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--brass-dark);
 }
