@@ -54,16 +54,19 @@
 
   let loggedIn = false;
 
-  btn.addEventListener('click', () => {
+  const openDialog = () => {
     if (loggedIn) { window.location.href = 'my-books.php'; return; }
     showErrors([]);
+    form.elements.redirect.value = document.body.dataset.loginRedirect || 'my-books.php';
     if (typeof dlg.showModal === 'function') {
       dlg.showModal();
       form.elements.phone.focus();
     } else {
       window.location.href = 'login.php';   // ескі браузерлер үшін
     }
-  });
+  };
+  btn.addEventListener('click', openDialog);
+  document.querySelectorAll('[data-open-login]').forEach((el) => el.addEventListener('click', openDialog));
 
   dlg.querySelector('.account-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });  // фонға басу

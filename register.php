@@ -78,6 +78,7 @@ if (!$errors) {
   .result-card li{margin-bottom:8px;font-size:0.92rem;}
   .result-card .btn{margin-top:20px;}
 </style>
+<script src="effects.js?v=1" defer></script>
 </head>
 <body>
 <div class="result-wrap">
@@ -86,7 +87,12 @@ if (!$errors) {
       <span class="card-stamp" style="display:inline-block;margin-bottom:14px;">ТІРКЕЛДІ</span>
       <h1>Рахмет, <?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>!</h1>
       <p>Сіз кітапхана мүшелігіне тіркелдіңіз. Кітапхана картаңызды алу үшін жеке куәлігіңізбен кітапханаға келуіңізді сұраймыз.</p>
-      <a href="my-books.php" class="btn btn-brass">Менің кітаптарым</a>
+      <?php if (!empty($_SESSION['return_to']) && preg_match('/^book\.php\?id=\d+$/', $_SESSION['return_to'])): ?>
+        <a href="<?= htmlspecialchars($_SESSION['return_to'], ENT_QUOTES, 'UTF-8') ?>" class="btn btn-brass">Кітапты оқуды жалғастыру</a>
+        <a href="my-books.php" class="btn btn-outline-dark">Менің кітаптарым</a>
+      <?php else: ?>
+        <a href="my-books.php" class="btn btn-brass">Менің кітаптарым</a>
+      <?php endif; ?>
     <?php else: ?>
       <h1>Тіркеу аяқталмады</h1>
       <ul>

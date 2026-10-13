@@ -22,6 +22,7 @@ $listings = $stmt->fetchAll();
 <link rel="stylesheet" href="style.css">
 <script src="translations.js" defer></script>
 <script src="my-shanyraq.js?v=1" defer></script>
+<script src="effects.js?v=1" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">Мазмұнға өту</a>

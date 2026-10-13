@@ -200,7 +200,8 @@
 
   /* Hero */
   .hero {
-    background:var(--green-dark) url(hero-shanyraq.png) center / cover no-repeat;
+    background:var(--green-dark);
+    position:relative;
     color:var(--paper);
     overflow:hidden;
 }
@@ -521,8 +522,8 @@
   .book-grid {
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    gap:1px;
-    background:var(--rule);
+    gap:0;
+    background:var(--paper-card);
     border:1px solid var(--rule);
 }
   .book-card[hidden] {
@@ -1315,3 +1316,230 @@
     font-size:0.78rem;
     color:var(--brass-dark);
 }
+
+
+  /* =====================================================
+     Көрініс жақсартулары: анимация, hover, кітап беті, оқу бөлімі
+     ===================================================== */
+  ::selection { background:var(--brass); color:var(--green-deeper); }
+
+  /* Бет жоғарындағы прогресс сызығы және "жоғары" батырмасы */
+  .scroll-progress {
+    position:fixed; top:0; left:0; right:0; height:3px; z-index:100;
+    background:linear-gradient(90deg, var(--brass), #dcb96e);
+    transform-origin:0 50%; transform:scaleX(0); pointer-events:none;
+}
+  .to-top {
+    position:fixed; right:22px; bottom:22px; z-index:60;
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid var(--brass); background:var(--green-dark); color:var(--paper);
+    font-size:1.2rem; cursor:pointer;
+    opacity:0; transform:translateY(16px) scale(0.9); pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease, background .2s ease, color .2s ease;
+}
+  .to-top.is-visible { opacity:1; transform:none; pointer-events:auto; }
+  .to-top:hover { background:var(--brass); color:var(--green-deeper); transform:translateY(-4px) scale(1.1); }
+
+  /* Тақырып және логотип */
+  .site-header { transition:box-shadow .3s ease; }
+  .site-header.is-scrolled { box-shadow:0 10px 26px rgba(10,22,14,0.4); }
+  .logo-img { transition:transform .35s ease, filter .35s ease; }
+  .logo:hover .logo-img { transform:scale(1.05); filter:drop-shadow(0 4px 14px rgba(168,124,46,0.5)); }
+  .header-user { color:var(--paper); opacity:.85; font-size:.9rem; white-space:nowrap; }
+  @media (min-width:1161px) {
+    .main-nav a { position:relative; transition:opacity .2s ease, color .2s ease; }
+    .main-nav a::after {
+      content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px;
+      background:var(--brass); transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
+  }
+    .main-nav a:hover { opacity:1; color:#fff; }
+    .main-nav a:hover::after, .main-nav a:focus-visible::after { transform:scaleX(1); }
+}
+
+  /* Батырмалар: үлкейеді, көтеріледі, жарқылдайды */
+  .btn, .filter-btn, .status-btn, .language-toggle, .read-link, .card-read, .service-action {
+    transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease,
+               background .2s ease, border-color .2s ease, color .2s ease;
+}
+  .btn { position:relative; overflow:hidden; cursor:pointer; }
+  .btn:hover { transform:translateY(-3px) scale(1.06); box-shadow:0 12px 26px rgba(20,38,25,0.28); }
+  .btn-brass:hover { box-shadow:0 12px 28px rgba(168,124,46,0.5); }
+  .btn:active { transform:translateY(0) scale(0.97); box-shadow:none; }
+  .btn-brass::after {
+    content:""; position:absolute; top:0; left:-80%; width:45%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform:skewX(-20deg); transition:left .6s ease; pointer-events:none;
+}
+  .btn-brass:hover::after { left:140%; }
+  .filter-btn:hover, .status-btn:hover, .language-toggle:hover { transform:translateY(-2px) scale(1.07); }
+  .service-action:hover { transform:translateX(5px); }
+
+  /* Бас бет: кіріспе анимациясы және айналатын шанырақ */
+  .hero::before {
+    content:""; position:absolute; left:50%; top:50%;
+    width:max(1500px, 135%); aspect-ratio:1 / 1;
+    background:url(hero-shanyraq.png) center / contain no-repeat;
+    transform:translate(-50%, -50%);
+    animation:shanyraq-spin 240s linear infinite;
+    pointer-events:none;
+}
+  .hero-inner { position:relative; z-index:1; }
+  @keyframes shanyraq-spin { to { transform:translate(-50%, -50%) rotate(360deg); } }
+  @keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+  .hero-text > * { animation:rise .8s cubic-bezier(.2,.8,.2,1) both; }
+  .hero-text > *:nth-child(2) { animation-delay:.1s; }
+  .hero-text > *:nth-child(3) { animation-delay:.2s; }
+  .hero-text > *:nth-child(4) { animation-delay:.3s; }
+  .hero-text > *:nth-child(5) { animation-delay:.4s; }
+  .hero-card { animation:rise 1s .35s cubic-bezier(.2,.8,.2,1) both; }
+  .card-index { transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease; }
+  .card-index:hover { transform:rotate(0deg) scale(1.05) translateY(-6px); box-shadow:0 28px 50px rgba(0,0,0,0.4); }
+
+  /* Карточкалар: көтеріледі */
+  .book-card, .drawer-card, .index-tab, .hours-card, .contact-card {
+    position:relative;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background .2s ease;
+}
+  .book-card:hover { transform:translateY(-8px); box-shadow:0 18px 38px rgba(20,38,25,0.22); background:#fffdf6; z-index:3; }
+  .drawer-card:hover { transform:translateY(-6px); box-shadow:0 16px 34px rgba(20,38,25,0.2); background:#fffdf6; z-index:2; }
+  .index-tab:hover, .hours-card:hover, .contact-card:hover { transform:translateY(-4px); box-shadow:0 14px 30px rgba(20,38,25,0.16); }
+  .book-title a, .card-title a { color:inherit; text-decoration:none; }
+  .book-title a::after { content:""; position:absolute; inset:0; z-index:1; }
+  .book-card::before {
+    content:"Оқу →"; position:absolute; right:18px; bottom:14px;
+    font-family:var(--font-mono); font-size:.72rem; color:var(--brass-dark);
+    opacity:0; transform:translateX(-8px); transition:opacity .25s ease, transform .25s ease;
+}
+  .book-card:hover::before { opacity:1; transform:none; }
+  .book-card:hover .book-title { color:var(--brass-dark); }
+  .status-online { color:#1f6b4a; border-color:#1f6b4a; background:rgba(31,107,74,0.08); }
+  .pill-online {
+    display:inline-block; margin-left:8px; padding:1px 8px; vertical-align:middle;
+    font-family:var(--font-mono); font-size:.62rem; letter-spacing:.05em; color:#1f6b4a; border:1px solid #1f6b4a;
+}
+  .b-title a {
+    color:var(--ink); text-decoration:none; font-weight:600;
+    background:linear-gradient(var(--brass), var(--brass)) 0 100% / 0 2px no-repeat;
+    transition:background-size .3s ease, color .2s ease;
+}
+  .b-title a:hover { background-size:100% 2px; color:var(--brass-dark); }
+  .read-link { font-family:var(--font-mono); font-size:.76rem; color:var(--brass-dark); text-decoration:none; align-self:flex-start; }
+  .read-link:hover { transform:translateX(4px); }
+  .card-read { font-family:var(--font-mono); font-size:.78rem; color:var(--brass-dark); display:inline-block; margin-top:12px; }
+  .card-read:hover { transform:translateX(4px); }
+  .stat { transition:background .25s ease; }
+  .stat:hover { background:rgba(237,230,214,0.06); }
+  .stat:hover .stat-num { color:#dcb96e; }
+  .stat-num { transition:color .25s ease; }
+
+  /* Жылжытқанда жайлап шығу */
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.is-visible { opacity:1; transform:none; }
+
+  /* Формалар және кіру терезесі */
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline:none; border-color:var(--brass); box-shadow:0 0 0 3px rgba(168,124,46,0.25);
+}
+  .field input, .field select, .field textarea { transition:border-color .2s ease, box-shadow .2s ease; }
+  .account-dialog[open] { animation:dialog-pop .3s cubic-bezier(.2,.8,.2,1); }
+  .account-dialog[open]::backdrop { animation:fade-in .3s ease; backdrop-filter:blur(3px); }
+  @keyframes dialog-pop { from { opacity:0; transform:translateY(16px) scale(.96); } to { opacity:1; transform:none; } }
+  @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+
+  /* Кітап беті */
+  .book-hero .hero-inner { padding-top:56px; padding-bottom:64px; }
+  .book-author-line { font-size:1.3rem; font-style:italic; margin:6px 0 0; }
+  .book-chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:22px 0 26px; }
+  .book-chips li { padding:5px 12px; border:1px solid rgba(237,230,214,0.45); font-size:.82rem; color:var(--paper); }
+  .book-chips .mono { font-family:var(--font-mono); font-size:.74rem; }
+  .book-chips .chip-online { background:var(--brass); border-color:var(--brass); color:var(--green-deeper); font-weight:600; }
+  .book-cover {
+    position:relative; overflow:hidden; width:250px; aspect-ratio:3 / 4.2; padding:28px 24px 26px 34px;
+    display:flex; flex-direction:column; justify-content:space-between; color:var(--paper);
+    background:linear-gradient(145deg, var(--cover-a, #2a5238), var(--cover-b, #142619));
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow:16px 24px 46px rgba(0,0,0,0.45);
+    transform:rotate(-3deg);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease;
+}
+  .book-cover::before { content:""; position:absolute; left:0; top:0; bottom:0; width:16px; background:linear-gradient(90deg, rgba(0,0,0,0.4), rgba(255,255,255,0.08)); }
+  .book-cover::after { content:""; position:absolute; inset:0; background:url(hero-shanyraq.png) center / 270% no-repeat; opacity:.2; pointer-events:none; }
+  .book-cover:hover { transform:rotate(0deg) scale(1.06) translateY(-8px); box-shadow:22px 34px 60px rgba(0,0,0,0.55); }
+  .book-cover > * { position:relative; z-index:1; }
+  .cover-code { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; color:#dcb96e; }
+  .cover-title { font-family:var(--font-display); font-size:1.6rem; line-height:1.15; font-weight:600; }
+  .cover-author { font-size:.95rem; opacity:.85; font-style:italic; }
+  .cover-pl { --cover-a:#2a5238; --cover-b:#142619; }
+  .cover-pz { --cover-a:#33507a; --cover-b:#16233a; }
+  .cover-d  { --cover-a:#7a4a31; --cover-b:#3a2012; }
+  .cover-q  { --cover-a:#276868; --cover-b:#0f2f30; }
+  .cover-j  { --cover-a:#a2741f; --cover-b:#5a3c0d; }
+  .cover-n  { --cover-a:#6a3f6e; --cover-b:#2c1730; }
+  .book-missing { padding:96px 0; text-align:center; }
+
+  /* Оқу бөлімі */
+  .reader-section { padding:56px 0 96px; }
+  .reader-shell {
+    --r-bg:#fbf7ec; --r-fg:#241f18; --r-soft:#6a5f4d; --r-rule:rgba(36,31,24,0.15);
+    max-width:780px; margin:0 auto; background:var(--r-bg); color:var(--r-fg);
+    border:1px solid var(--r-rule); box-shadow:var(--shadow);
+    transition:background .3s ease, color .3s ease;
+}
+  .reader-shell[data-theme="sepia"] { --r-bg:#f1e4c3; --r-fg:#3b2e17; --r-soft:#7a6844; --r-rule:rgba(59,46,23,0.2); }
+  .reader-shell[data-theme="night"] { --r-bg:#16211a; --r-fg:#dcd6c4; --r-soft:#9aa58f; --r-rule:rgba(220,214,196,0.18); }
+  .reader-bar {
+    position:sticky; top:112px; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+    padding:12px 20px; background:var(--r-bg); border-bottom:1px solid var(--r-rule);
+}
+  .reader-progress { position:absolute; left:0; right:0; bottom:-1px; height:3px; background:transparent; }
+  .reader-progress span { display:block; height:100%; width:0; background:var(--brass); transition:width .15s linear; }
+  .reader-tools { display:flex; align-items:center; gap:8px; }
+  .reader-tools button {
+    min-width:38px; height:36px; padding:0 8px; background:transparent; color:var(--r-fg);
+    border:1px solid var(--r-rule); font-family:var(--font-mono); cursor:pointer;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+}
+  .reader-tools button:hover { transform:scale(1.12); border-color:var(--brass); }
+  .reader-tools .theme-dot { width:26px; min-width:26px; height:26px; border-radius:50%; padding:0; }
+  .theme-paper { background:#fbf7ec !important; } .theme-sepia { background:#f1e4c3 !important; } .theme-night { background:#16211a !important; }
+  .reader-tools .theme-dot.is-active { outline:2px solid var(--brass); outline-offset:2px; }
+  .reader-sep { width:1px; height:22px; background:var(--r-rule); margin:0 4px; }
+  .reader-toc select { font:inherit; font-size:.9rem; padding:7px 10px; background:var(--r-bg); color:var(--r-fg); border:1px solid var(--r-rule); max-width:240px; }
+  .reader-resume { margin-left:auto; padding:7px 14px; background:var(--brass); color:var(--green-deeper); border:none; font-size:.82rem; cursor:pointer; transition:transform .2s ease; }
+  .reader-resume:hover { transform:scale(1.06); }
+  .reader-text { --reader-fs:20px; padding:44px clamp(22px,6vw,72px) 36px; font-size:var(--reader-fs); line-height:1.85; }
+  .reader-text h2 {
+    display:flex; align-items:center; gap:14px; margin:2.1em 0 .7em; scroll-margin-top:190px;
+    font-family:var(--font-display); font-size:1.65em; line-height:1.2;
+}
+  .reader-text h2::before { content:""; flex:none; width:28px; height:2px; background:var(--brass); }
+  .reader-text h2:first-child { margin-top:0; }
+  .reader-text p { margin:0 0 1.15em; }
+  .reader-text h2:first-child + p::first-letter {
+    float:left; font-family:var(--font-display); font-size:3.5em; line-height:.8; padding:.08em .12em 0 0; color:var(--brass-dark);
+}
+  .reader-text blockquote { margin:1.4em 0; padding:.35em 0 .35em 1.2em; border-left:3px solid var(--brass); font-style:italic; }
+  .reader-text blockquote p { margin:0; }
+  .reader-end { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center; padding:30px; border-top:1px solid var(--r-rule); }
+  .reader-end p { flex:100%; margin:0 0 6px; text-align:center; font-family:var(--font-display); font-size:1.2rem; }
+  .reader-shell[data-theme="night"] .btn-outline-dark { color:var(--r-fg); border-color:var(--r-soft); }
+  .reader-locked {
+    position:relative; overflow:hidden; max-width:780px; min-height:360px; margin:0 auto;
+    display:flex; align-items:center; justify-content:center; background:var(--paper-card); border:1px solid var(--rule);
+}
+  .locked-lines { position:absolute; inset:0; padding:42px; display:flex; flex-direction:column; gap:20px; filter:blur(3px); opacity:.6; }
+  .locked-lines i { display:block; height:12px; border-radius:6px; background:var(--rule); width:92%; }
+  .locked-lines i:nth-child(even) { width:78%; } .locked-lines i:last-child { width:52%; }
+  .locked-card { position:relative; max-width:470px; margin:30px; padding:34px 30px; text-align:center; background:rgba(247,243,232,0.95); border:1px solid var(--brass); box-shadow:var(--shadow); }
+  .locked-card svg { color:var(--brass-dark); }
+  .locked-card h2 { font-size:1.5rem; margin:10px 0 8px; }
+  .locked-actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px; }
+  .reader-info { max-width:780px; margin:0 auto; padding:36px; background:var(--paper-card); border:1px solid var(--rule); }
+  .reader-info .btn { margin-top:12px; }
+  @media (max-width:700px) {
+    .book-cover { width:200px; }
+    .reader-bar { top:104px; padding:10px 14px; }
+    .reader-resume { margin-left:0; }
+}
+
+  .book-card { box-shadow:inset -1px -1px 0 var(--rule); }

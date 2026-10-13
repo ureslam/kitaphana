@@ -96,6 +96,7 @@ $card = $current ?? $suggested;
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="translations.js" defer></script>
+<script src="effects.js?v=1" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">Мазмұнға өту</a>
@@ -138,11 +139,14 @@ $card = $current ?? $suggested;
               <span class="card-code"><?= htmlspecialchars($card['category_code'], ENT_QUOTES, 'UTF-8') ?> №<?= (int)$card['id'] ?></span>
               <span class="card-stamp"><?= $current ? 'ОҚЫЛУДА' : 'ҰСЫНЫС' ?></span>
             </div>
-            <p class="card-title"><?= htmlspecialchars($card['title'], ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="card-title"><a href="book.php?id=<?= (int)$card['id'] ?>"><?= htmlspecialchars($card['title'], ENT_QUOTES, 'UTF-8') ?></a></p>
             <p class="card-author"><?= htmlspecialchars($card['author'], ENT_QUOTES, 'UTF-8') ?></p>
             <div class="card-rule"></div>
             <div class="card-row"><span>Бөлім</span><span><?= htmlspecialchars($categoryNames[$card['category_code']] ?? $card['category_code'], ENT_QUOTES, 'UTF-8') ?></span></div>
             <div class="card-row"><span>Қор нөмірі</span><span>№ <?= str_pad((string)(int)$card['id'], 5, '0', STR_PAD_LEFT) ?></span></div>
+            <?php if (is_file(__DIR__ . '/texts/' . (int)$card['id'] . '.md')): ?>
+              <a href="book.php?id=<?= (int)$card['id'] ?>" class="card-read">Оқуды жалғастыру →</a>
+            <?php endif; ?>
             <form method="post" class="card-action">
               <input type="hidden" name="book_id" value="<?= (int)$card['id'] ?>">
               <input type="hidden" name="status" value="<?= $current ? 'оқыған жоқ' : 'оқып жатыр' ?>">
@@ -179,7 +183,10 @@ $card = $current ?? $suggested;
                   <?= htmlspecialchars($book['my_status'], ENT_QUOTES, 'UTF-8') ?>
                 </span>
               </div>
-              <h3 class="book-title"><?= htmlspecialchars($book['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+              <h3 class="book-title"><a href="book.php?id=<?= (int)$book['id'] ?>"><?= htmlspecialchars($book['title'], ENT_QUOTES, 'UTF-8') ?></a></h3>
+              <?php if (is_file(__DIR__ . '/texts/' . (int)$book['id'] . '.md')): ?>
+                <a href="book.php?id=<?= (int)$book['id'] ?>" class="read-link">Оқу →</a>
+              <?php endif; ?>
               <p class="book-author"><?= htmlspecialchars($book['author'], ENT_QUOTES, 'UTF-8') ?></p>
               <div class="status-toggle">
                 <form method="post">
