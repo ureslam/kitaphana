@@ -79,6 +79,7 @@ shop_head('Тапсырысты рәсімдеу');
   </div></section>
 
   <section class="book-list"><div class="section-inner">
+    <?= shop_steps(2) ?>
     <?php if ($errors): ?>
       <ul class="form-errors"><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul>
     <?php endif; ?>

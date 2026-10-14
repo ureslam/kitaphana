@@ -154,7 +154,7 @@ function shop_head(string $title): void {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="translations.js" defer></script>
 <script src="my-shanyraq.js?v=2" defer></script>
 <script src="effects.js?v=1" defer></script>
@@ -176,6 +176,18 @@ function shop_foot(): void {
 </body>
 </html>
 <?php
+}
+
+// Қадамдар: 1 — себет, 2 — рәсімдеу, 3 — дайын
+function shop_steps(int $active): string {
+    $steps = ['Себет', 'Рәсімдеу', 'Тапсырыс қабылданды'];
+    $html = '<ol class="shop-steps">';
+    foreach ($steps as $i => $label) {
+        $n = $i + 1;
+        $cls = $n < $active ? 'is-done' : ($n === $active ? 'is-active' : '');
+        $html .= '<li class="' . $cls . '"><span>' . ($n < $active ? '✓' : $n) . '</span>' . e($label) . '</li>';
+    }
+    return $html . '</ol>';
 }
 
 function require_member(PDO $pdo, string $back): array {

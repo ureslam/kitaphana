@@ -27,6 +27,7 @@ shop_head('Тапсырыс қабылданды');
     <p>Тапсырыс нөмірі: <strong>№<?= (int)$order['id'] ?></strong>. Жақын арада сізбен <?= e($order['phone']) ?> нөмірі арқылы байланысамыз.</p>
   </div></section>
   <section class="book-list"><div class="section-inner">
+    <?= shop_steps(4) ?>
     <div class="cart-summary success-card">
       <?php foreach ($items as $it): ?>
         <div class="sum-row"><span><?= e($it['title']) ?> × <?= (int)$it['qty'] ?></span><span><?= e(money((int)$it['price'] * (int)$it['qty'])) ?></span></div>
