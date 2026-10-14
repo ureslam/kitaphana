@@ -18,6 +18,19 @@
   const burger = header.querySelector('.nav-toggle-label');
   header.insertBefore(btn, burger || null);
 
+  // ---- Себет ----
+  const CART_ICON =
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg>';
+  const cart = document.createElement('a');
+  cart.href = 'cart.php';
+  cart.className = 'btn btn-outline btn-small cart-link';
+  cart.setAttribute('aria-label', 'Себет');
+  cart.innerHTML = CART_ICON + '<span class="cart-badge" hidden>0</span>';
+  header.insertBefore(cart, btn);
+  const badge = cart.querySelector('.cart-badge');
+
   // ---- Терезе ----
   const dlg = document.createElement('dialog');
   dlg.className = 'account-dialog';
@@ -102,7 +115,16 @@
   if (window.location.protocol !== 'file:') {
     fetch('auth-status.php', { credentials: 'same-origin' })
       .then((r) => r.json())
-      .then((d) => { if (d && d.loggedIn) { loggedIn = true; btn.removeAttribute('aria-haspopup'); } })
+      .then((d) => {
+        if (d && d.loggedIn) {
+          loggedIn = true;
+          btn.removeAttribute('aria-haspopup');
+          fetch('cart-count.php', { credentials: 'same-origin' })
+            .then((r) => r.json())
+            .then((c) => { if (c && c.count > 0) { badge.textContent = c.count; badge.hidden = false; } })
+            .catch(() => {});
+        }
+      })
       .catch(() => {});
   }
 })();

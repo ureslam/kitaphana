@@ -1572,3 +1572,46 @@
   .market-phone a { color:var(--green-dark); border-bottom:1px solid var(--brass); text-decoration:none; }
   .market-phone small { font-family:inherit; font-size:.8rem; color:var(--ink-soft); }
   .book-missing p { text-align:center; margin-left:auto; margin-right:auto; }
+
+  /* ===== Дүкен: баға, себет, тапсырысты рәсімдеу ===== */
+  .cart-link { position:relative; display:inline-flex; align-items:center; padding:8px 10px; }
+  .cart-badge { position:absolute; top:-7px; right:-7px; min-width:18px; height:18px; padding:0 4px; border-radius:9px; background:var(--brass); color:var(--green-deeper); font:600 .68rem/18px var(--font-mono); text-align:center; }
+  .cart-badge[hidden] { display:none; }
+
+  .buy-section { padding:0 0 96px; }
+  .buy-panel { max-width:780px; margin:0 auto; padding:28px 32px; background:var(--paper-card); border:1px solid var(--rule); border-left:4px solid var(--brass); display:flex; flex-wrap:wrap; gap:20px 32px; align-items:center; justify-content:space-between; }
+  .buy-label { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 4px; }
+  .buy-price { font-family:var(--font-display); font-size:2rem; font-weight:700; color:var(--green-dark); margin:0; }
+  .buy-note { font-size:.88rem; color:var(--ink-soft); margin:6px 0 0; max-width:380px; }
+  .buy-actions { display:flex; flex-wrap:wrap; gap:12px; margin:0; }
+  .buy-login-note { flex-basis:100%; max-width:none; }
+  .buy-login-note a { color:var(--brass-dark); }
+
+  .cart-layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:32px; align-items:start; }
+  .cart-list { display:flex; flex-direction:column; gap:14px; }
+  .cart-item { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:16px; align-items:center; padding:18px 20px; background:var(--paper-card); border:1px solid var(--rule); }
+  .cart-item h2 { font-size:1.1rem; margin:0; }
+  .cart-item h2 a { color:inherit; text-decoration:none; }
+  .cart-qty { display:inline-flex; align-items:center; gap:10px; margin:0; }
+  .cart-qty button { width:30px; height:30px; border:1px solid var(--rule); background:var(--paper); font-size:1.1rem; cursor:pointer; }
+  .cart-qty button:hover { border-color:var(--brass); }
+  .cart-line { font-family:var(--font-mono); color:var(--brass-dark); margin:0; white-space:nowrap; }
+  .cart-remove { background:none; border:0; padding:0; font:inherit; font-size:.85rem; color:var(--ink-soft); text-decoration:underline; cursor:pointer; }
+  .cart-remove:hover { color:var(--stamp-red); }
+  .cart-summary { padding:24px; background:var(--paper-card); border:1px solid var(--rule); display:flex; flex-direction:column; gap:10px; position:sticky; top:96px; }
+  .cart-summary h2 { font-size:1.2rem; margin:0 0 6px; }
+  .sum-row { display:flex; justify-content:space-between; gap:16px; font-size:.95rem; }
+  .sum-row span:last-child { font-family:var(--font-mono); white-space:nowrap; text-align:right; }
+  .sum-total { border-top:1px solid var(--rule); padding-top:10px; font-weight:600; font-size:1.05rem; }
+  .checkout-form { max-width:none; }
+  .checkout-form h2 { font-size:1.2rem; margin:6px 0 0; }
+  .delivery-option { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:1px solid var(--rule); background:var(--paper); cursor:pointer; }
+  .delivery-option:has(input:checked) { border-color:var(--brass); background:#fffdf6; }
+  .delivery-option small { display:block; margin-top:3px; color:var(--ink-soft); font-size:.85rem; line-height:1.4; }
+  .delivery-option input { margin-top:4px; }
+  .success-card { position:static; max-width:560px; }
+  @media (max-width:860px) {
+    .cart-layout { grid-template-columns:1fr; }
+    .cart-summary { position:static; }
+    .cart-item { grid-template-columns:1fr auto; }
+  }

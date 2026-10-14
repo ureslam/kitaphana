@@ -3,10 +3,7 @@ declare(strict_types=1);
 require __DIR__ . '/db.php';
 require __DIR__ . '/inc/auth.php';
 require __DIR__ . '/inc/texts.php';
-
-function e($s): string {
-    return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
-}
+require __DIR__ . '/inc/shop.php';
 
 $categoryNames = [
     'PL' => 'Қазақ классикасы',
@@ -72,32 +69,15 @@ function render_reader(string $md): array {
 
 $member = current_member($pdo);
 
-// Кітапты табу (id немесе атауы бойынша)
-$book = null;
+// Кітапты табу (id немесе атауы бойынша; базада жоқ болса — қор каталогынан қосылады)
 $id = (int)($_GET['id'] ?? 0);
 $title = trim((string)($_GET['t'] ?? ''));
-if ($id > 0) {
-    $stmt = $pdo->prepare('SELECT id, category_code, title, author, keyword, status FROM books WHERE id = :id');
-    $stmt->execute([':id' => $id]);
-    $book = $stmt->fetch() ?: null;
-} elseif ($title !== '') {
-    $stmt = $pdo->prepare('SELECT id, category_code, title, author, keyword, status FROM books WHERE title = :t ORDER BY id LIMIT 1');
-    $stmt->execute([':t' => $title]);
-    $book = $stmt->fetch() ?: null;
-}
-
-// Базада табылмаса — қор каталогынан іздейміз (бет «табылмады» болып қалмас үшін)
-if (!$book && $title !== '') {
-    $static = require __DIR__ . '/inc/catalog.php';
-    if (isset($static[$title])) {
-        $book = [
-            'id' => 0,
-            'category_code' => $static[$title]['category_code'],
-            'title' => $title,
-            'author' => $static[$title]['author'],
-            'keyword' => $static[$title]['keyword'],
-            'status' => '',
-        ];
+$book = null;
+if ($id > 0 || $title !== '') {
+    try {
+        $book = find_book($pdo, $id, $title);
+    } catch (PDOException $ex) {
+        $book = null;
     }
 }
 
@@ -140,9 +120,9 @@ $loginBack = $book ? ((int)$book['id'] > 0 ? 'book.php?id=' . (int)$book['id'] :
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="translations.js" defer></script>
-<script src="my-shanyraq.js?v=1" defer></script>
+<script src="my-shanyraq.js?v=2" defer></script>
 <script src="effects.js?v=1" defer></script>
 <?php if ($reader): ?><script src="reader.js?v=1" defer></script><?php endif; ?>
 </head>
@@ -191,6 +171,7 @@ $loginBack = $book ? ((int)$book['id'] > 0 ? 'book.php?id=' . (int)$book['id'] :
           <li><?= e($categoryNames[$book['category_code']] ?? $book['category_code']) ?></li>
           <li class="mono"><?= e($book['category_code']) ?><?= (int)$book['id'] > 0 ? ' №' . (int)$book['id'] : '' ?></li>
           <?php if ($hasText): ?><li class="chip-online">Онлайн оқу</li><?php endif; ?>
+          <?php if ((int)($book['price'] ?? 0) > 0): ?><li class="mono"><?= e(money((int)$book['price'])) ?></li><?php endif; ?>
           <?php if ($reader): ?><li class="mono"><?= max(1, (int)ceil($reader['words'] / 180)) ?> мин</li><?php endif; ?>
         </ul>
         <div class="hero-actions">
@@ -271,6 +252,42 @@ $loginBack = $book ? ((int)$book['id'] > 0 ? 'book.php?id=' . (int)$book['id'] :
         <a href="index.html#contact" class="btn btn-outline-dark">Байланыс</a>
       </div>
     <?php endif; ?>
+    </div>
+  </section>
+
+  <?php $price = (int)($book['price'] ?? 0); $bookId = (int)$book['id']; ?>
+  <section class="buy-section" id="buy">
+    <div class="section-inner">
+      <div class="buy-panel">
+        <div class="buy-info">
+          <p class="buy-label">Қағаз нұсқасы</p>
+          <?php if ($price > 0): ?>
+            <p class="buy-price"><?= e(money($price)) ?></p>
+            <p class="buy-note">Бірінші тапсырысқа үйге жеткізу тегін. Кітапханадан алу — әрқашан тегін.</p>
+          <?php else: ?>
+            <p class="buy-price">Тегін</p>
+            <p class="buy-note">Бұл кітап онлайн оқуға тегін ашық.</p>
+          <?php endif; ?>
+        </div>
+        <?php if ($price > 0 && $bookId > 0): ?>
+          <?php if ($member): ?>
+            <form method="post" action="cart.php" class="buy-actions">
+              <?= csrf_field() ?>
+              <input type="hidden" name="book_id" value="<?= $bookId ?>">
+              <button type="submit" name="action" value="add" class="btn btn-outline-dark">Себетке салу</button>
+              <button type="submit" name="action" value="buy" class="btn btn-brass">Сатып алу</button>
+            </form>
+          <?php else: ?>
+            <div class="buy-actions">
+              <button type="button" class="btn btn-outline-dark" data-open-login>Себетке салу</button>
+              <button type="button" class="btn btn-brass" data-open-login>Сатып алу</button>
+            </div>
+            <p class="buy-note buy-login-note">Сатып алу үшін алдымен аккаунтыңызға кіріңіз. Аккаунтыңыз жоқ болса, <a href="index.html#join">тіркеліңіз</a>.</p>
+          <?php endif; ?>
+        <?php elseif ($price > 0): ?>
+          <a href="index.html#contact" class="btn btn-brass">Кітапханаға хабарласу</a>
+        <?php endif; ?>
+      </div>
     </div>
   </section>
 <?php endif; ?>
