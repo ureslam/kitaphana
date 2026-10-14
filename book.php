@@ -86,6 +86,21 @@ if ($id > 0) {
     $book = $stmt->fetch() ?: null;
 }
 
+// Базада табылмаса — қор каталогынан іздейміз (бет «табылмады» болып қалмас үшін)
+if (!$book && $title !== '') {
+    $static = require __DIR__ . '/inc/catalog.php';
+    if (isset($static[$title])) {
+        $book = [
+            'id' => 0,
+            'category_code' => $static[$title]['category_code'],
+            'title' => $title,
+            'author' => $static[$title]['author'],
+            'keyword' => $static[$title]['keyword'],
+            'status' => '',
+        ];
+    }
+}
+
 if (!$book) {
     http_response_code(404);
 }
@@ -95,6 +110,8 @@ $hasText = $book && $textPath !== '';
 $reader = null;
 if ($hasText && $member) {
     $reader = render_reader((string)file_get_contents($textPath));
+}
+if ($reader && (int)$book['id'] > 0) {
     // Оқуды ашқанда кітап «оқып жатыр» мәртебесін алады (кабинетте көрінеді)
     try {
         $stmt = $pdo->prepare(
@@ -107,11 +124,11 @@ if ($hasText && $member) {
     }
 }
 if ($book && !$member) {
-    $_SESSION['return_to'] = 'book.php?id=' . (int)$book['id'];
+    $_SESSION['return_to'] = (int)$book['id'] > 0 ? 'book.php?id=' . (int)$book['id'] : 'book.php?t=' . rawurlencode((string)$book['title']);
 }
 
 $pageTitle = $book ? $book['title'] : 'Кітап табылмады';
-$loginBack = $book ? 'book.php?id=' . (int)$book['id'] : 'my-books.php';
+$loginBack = $book ? ((int)$book['id'] > 0 ? 'book.php?id=' . (int)$book['id'] : 'book.php?t=' . rawurlencode((string)$book['title'])) : 'my-books.php';
 ?>
 <!DOCTYPE html>
 <html lang="kk">
@@ -172,7 +189,7 @@ $loginBack = $book ? 'book.php?id=' . (int)$book['id'] : 'my-books.php';
         <p class="hero-lead book-author-line"><?= e($book['author']) ?></p>
         <ul class="book-chips">
           <li><?= e($categoryNames[$book['category_code']] ?? $book['category_code']) ?></li>
-          <li class="mono"><?= e($book['category_code']) ?> №<?= (int)$book['id'] ?></li>
+          <li class="mono"><?= e($book['category_code']) ?><?= (int)$book['id'] > 0 ? ' №' . (int)$book['id'] : '' ?></li>
           <?php if ($hasText): ?><li class="chip-online">Онлайн оқу</li><?php endif; ?>
           <?php if ($reader): ?><li class="mono"><?= max(1, (int)ceil($reader['words'] / 180)) ?> мин</li><?php endif; ?>
         </ul>
@@ -190,7 +207,7 @@ $loginBack = $book ? 'book.php?id=' . (int)$book['id'] : 'my-books.php';
       </div>
       <div class="hero-card">
         <div class="book-cover cover-<?= e(strtolower($book['category_code'])) ?>" aria-hidden="true">
-          <span class="cover-code"><?= e($book['category_code']) ?> №<?= (int)$book['id'] ?></span>
+          <span class="cover-code"><?= e($book['category_code']) ?><?= (int)$book['id'] > 0 ? ' №' . (int)$book['id'] : '' ?></span>
           <span class="cover-title"><?= e($book['title']) ?></span>
           <span class="cover-author"><?= e($book['author']) ?></span>
         </div>

@@ -1557,3 +1557,18 @@
   .reader-section { padding:56px 0 96px; background:var(--paper, #ede6d6); }
   .reader-info { background:var(--paper-card, #f7f3e9); border:1px solid var(--rule, #d8cfba); max-width:780px; margin:0 auto; padding:36px; }
   .reader-info h2 { margin-top:0; }
+
+  /* Түзету: карточкаға апарғандағы «Оқу →» жазуы басқа мәтінмен араласпасын */
+  .book-card { padding-bottom:42px; }
+  .book-card:has(.status-toggle) { padding-bottom:24px; }
+  .book-card:has(.status-toggle)::before { content:none; }
+  .book-card:has(.read-link)::before { content:none; }
+
+  /* Кітап базары: нөмірді көрсету */
+  button.market-contact { font:inherit; font-size:.9rem; background:none; border:0; border-bottom:1px solid var(--brass); padding:0 0 2px; cursor:pointer; color:var(--green-dark); }
+  button.market-contact:hover { color:var(--brass-dark); }
+  .market-phone { display:inline-flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-family:var(--font-mono); font-size:1rem; color:var(--green-dark); }
+  .market-phone[hidden] { display:none; }
+  .market-phone a { color:var(--green-dark); border-bottom:1px solid var(--brass); text-decoration:none; }
+  .market-phone small { font-family:inherit; font-size:.8rem; color:var(--ink-soft); }
+  .book-missing p { text-align:center; margin-left:auto; margin-right:auto; }

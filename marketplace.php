@@ -42,12 +42,27 @@ $listings = $stmt->fetchAll();
           <p class="book-author"><?= htmlspecialchars($listing['author'], ENT_QUOTES, 'UTF-8') ?></p>
           <?php if ($listing['description']): ?><p><?= nl2br(htmlspecialchars($listing['description'], ENT_QUOTES, 'UTF-8')) ?></p><?php endif; ?>
           <p class="market-price"><?= number_format((int)$listing['price'], 0, '.', ' ') ?> ₸</p>
-          <a class="market-contact" href="tel:<?= htmlspecialchars(preg_replace('/[^0-9+]/', '', $listing['seller_phone']), ENT_QUOTES, 'UTF-8') ?>">Сатушыға қоңырау: <?= htmlspecialchars($listing['seller_name'], ENT_QUOTES, 'UTF-8') ?></a>
+          <?php $phone = (string)$listing['seller_phone']; $digits = preg_replace('/[^0-9+]/', '', $phone); ?>
+          <button type="button" class="market-contact" data-show-phone>Сатушыға қоңырау: <?= htmlspecialchars($listing['seller_name'], ENT_QUOTES, 'UTF-8') ?></button>
+          <span class="market-phone" hidden>
+            <span><?= htmlspecialchars($listing['seller_name'], ENT_QUOTES, 'UTF-8') ?>:</span>
+            <a href="tel:<?= htmlspecialchars($digits, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') ?></a>
+          </span>
         </article>
       <?php endforeach; ?>
       </div>
     <?php endif; ?>
   </div></section>
 </main>
+<script>
+document.querySelectorAll('[data-show-phone]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var box = btn.nextElementSibling;
+    if (!box) return;
+    box.hidden = false;
+    btn.hidden = true;
+  });
+});
+</script>
 </body>
 </html>
