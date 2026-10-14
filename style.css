@@ -1543,3 +1543,17 @@
 }
 
   .book-card { box-shadow:inset -1px -1px 0 var(--rule); }
+
+  /* Түзету: мәзір сыймай «Байланыс» батырмаға асып кетпеуі үшін */
+  @media (min-width:1161px) {
+    .header-inner { max-width:1400px; }
+    .main-nav { flex-wrap:wrap; row-gap:4px; gap:clamp(12px,1.2vw,22px); }
+    .main-nav a { font-size:clamp(0.88rem,0.35vw + 0.74rem,1rem); }
+    .header-inner > .btn, .header-inner > .my-shanyraq-btn, .header-inner > .header-user { flex:0 0 auto; }
+}
+  /* Түзету: кіру кезіндегі қолданушы аты қара түспен жасыл фонда көрінбей қалды */
+  .header-user, .site-header .header-user { color:var(--paper) !important; opacity:.9; }
+  /* Түзету: «Электронды мәтін қосылмаған» блогы шапкаға жабысып қалмауы үшін */
+  .reader-section { padding:56px 0 96px; background:var(--paper, #ede6d6); }
+  .reader-info { background:var(--paper-card, #f7f3e9); border:1px solid var(--rule, #d8cfba); max-width:780px; margin:0 auto; padding:36px; }
+  .reader-info h2 { margin-top:0; }
