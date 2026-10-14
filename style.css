@@ -1615,3 +1615,10 @@
     .cart-summary { position:static; }
     .cart-item { grid-template-columns:1fr auto; }
   }
+
+  /* Каталог кестесі: атау анық сілтеме, әр қатарда әрекет батырмалары */
+  .book-table td.b-title a { text-decoration:underline; text-decoration-color:var(--brass); text-underline-offset:3px; cursor:pointer; }
+  .book-table td.b-actions { white-space:nowrap; text-align:right; }
+  .book-table td.b-actions .btn { margin-left:6px; }
+  .book-table-wrap { overflow-x:auto; }
+  @media (max-width:760px) { .book-table td.b-actions { white-space:normal; } .book-table td.b-actions .btn { margin:4px 6px 0 0; } }
