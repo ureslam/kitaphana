@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/db.php';
 require __DIR__ . '/inc/auth.php';
+require __DIR__ . '/inc/texts.php';
 
 function e($s): string {
     return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
@@ -89,8 +90,8 @@ if (!$book) {
     http_response_code(404);
 }
 
-$textPath = $book ? __DIR__ . '/texts/' . (int)$book['id'] . '.md' : '';
-$hasText = $book && is_file($textPath);
+$textPath = $book ? book_text_path($book) : '';
+$hasText = $book && $textPath !== '';
 $reader = null;
 if ($hasText && $member) {
     $reader = render_reader((string)file_get_contents($textPath));

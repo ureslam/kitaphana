@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/db.php';
 require __DIR__ . '/inc/auth.php';
+require __DIR__ . '/inc/texts.php';
 require_login();
 
 $member = current_member($pdo);
@@ -144,7 +145,7 @@ $card = $current ?? $suggested;
             <div class="card-rule"></div>
             <div class="card-row"><span>Бөлім</span><span><?= htmlspecialchars($categoryNames[$card['category_code']] ?? $card['category_code'], ENT_QUOTES, 'UTF-8') ?></span></div>
             <div class="card-row"><span>Қор нөмірі</span><span>№ <?= str_pad((string)(int)$card['id'], 5, '0', STR_PAD_LEFT) ?></span></div>
-            <?php if (is_file(__DIR__ . '/texts/' . (int)$card['id'] . '.md')): ?>
+            <?php if (book_text_path($card) !== ''): ?>
               <a href="book.php?id=<?= (int)$card['id'] ?>" class="card-read">Оқуды жалғастыру →</a>
             <?php endif; ?>
             <form method="post" class="card-action">
@@ -184,7 +185,7 @@ $card = $current ?? $suggested;
                 </span>
               </div>
               <h3 class="book-title"><a href="book.php?id=<?= (int)$book['id'] ?>"><?= htmlspecialchars($book['title'], ENT_QUOTES, 'UTF-8') ?></a></h3>
-              <?php if (is_file(__DIR__ . '/texts/' . (int)$book['id'] . '.md')): ?>
+              <?php if (book_text_path($book) !== ''): ?>
                 <a href="book.php?id=<?= (int)$book['id'] ?>" class="read-link">Оқу →</a>
               <?php endif; ?>
               <p class="book-author"><?= htmlspecialchars($book['author'], ENT_QUOTES, 'UTF-8') ?></p>
