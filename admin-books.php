@@ -5,9 +5,10 @@ require __DIR__ . '/inc/admin.php';
 
 $member = require_admin($pdo, 'admin-books.php');
 
-$categories = $pdo->query('SELECT code, title FROM categories ORDER BY title')->fetchAll();
-$catNames = [];
-foreach ($categories as $c) $catNames[$c['code']] = $c['title'];
+require __DIR__ . '/inc/categories.php';
+$catNames = category_names($pdo);
+$categories = [];
+foreach ($catNames as $code => $name) $categories[] = ['code' => (string)$code, 'title' => $name];
 $statuses = ['available' => 'Қолжетімді', 'borrowed' => 'Қарызда'];
 
 $errors = [];
@@ -119,7 +120,7 @@ $editing = (int)$form['id'] > 0;
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=6">
 <style>
-  .adm-wrap { max-width:1100px; margin:0 auto; padding:32px 20px 60px; display:grid; gap:28px; }
+  .adm-wrap { max-width:1180px; margin:0 auto; padding:40px 32px 64px; display:grid; gap:28px; }
   .adm-flash { background:#e8f2e4; border:1px solid #9bbf8f; padding:12px 16px; }
   .adm-table { width:100%; border-collapse:collapse; background:var(--paper-card); }
   .adm-table th, .adm-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--rule); vertical-align:middle; }
@@ -132,23 +133,31 @@ $editing = (int)$form['id'] > 0;
   .btn-danger { background:#a33a2d; color:#fff; border:1px solid #a33a2d; cursor:pointer; }
   .btn-danger:hover { background:#7f2b21; }
 </style>
+<script src="translations.js" defer></script>
+<script src="effects.js?v=1" defer></script>
 </head>
 <body>
-<header class="site-header"><div class="header-inner">
-  <a href="index.html" class="logo"><img src="logo-header.png" alt="SHANYRAQ" class="logo-img"></a>
-  <nav class="main-nav" aria-label="Негізгі навигация">
-    <a href="books.php">Кітаптар</a><a href="marketplace.php">Кітап базары</a><a href="my-books.php">Менің кітаптарым</a>
-  </nav>
-  <span class="header-user"><?= e($member['full_name']) ?></span>
-  <a href="logout.php" class="btn btn-outline btn-small">Шығу</a>
-</div></header>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><img src="logo-header.png" alt="SHANYRAQ" class="logo-img"></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <nav class="main-nav" aria-label="Негізгі навигация">
+      <a href="books.php">Кітаптар</a><a href="marketplace.php">Кітап базары</a><a href="my-books.php">Менің кітаптарым</a>
+    </nav>
+    <span class="header-user"><?= e($member['full_name']) ?></span>
+    <a href="logout.php" class="btn btn-outline btn-small">Шығу</a>
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Мәзірді ашу"><span></span><span></span><span></span></label>
+  </div>
+</header>
+
+<section class="market-hero"><div class="section-inner">
+  <p class="breadcrumb"><a href="index.html">Басты бет</a> / Кітаптарды басқару</p>
+  <h1>Кітаптарды басқару</h1>
+  <p>Кітап қосу, өңдеу және өшіру.</p>
+</div></section>
 
 <main class="adm-wrap">
-  <div>
-    <p class="breadcrumb"><a href="index.html">Басты бет</a> / Кітаптарды басқару</p>
-    <h1>Кітаптарды басқару</h1>
-    <?php if ($flash): ?><p class="adm-flash"><?= e($flash) ?></p><?php endif; ?>
-  </div>
+  <?php if ($flash): ?><p class="adm-flash"><?= e($flash) ?></p><?php endif; ?>
 
   <section>
     <form method="post" class="form-card" action="admin-books.php">
